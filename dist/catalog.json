@@ -1,5 +1,42 @@
 [
   {
+    "id": "muallim-sani",
+    "title": {
+      "ru": "Муаллим сани",
+      "en": "Muallim Sani",
+      "ar": "المعلم الثاني"
+    },
+    "description": {
+      "ru": "Для начинающих",
+      "en": "For beginners",
+      "ar": "للمبتدئين"
+    },
+    "directBook": true,
+    "levels": [
+      {
+        "id": 1,
+        "title": {
+          "ru": "Для начинающих",
+          "en": "For beginners",
+          "ar": "للمبتدئين"
+        },
+        "books": [
+          {
+            "id": "muallim-sani",
+            "kind": "source",
+            "title": {
+              "ru": "Муаллим сани",
+              "en": "Muallim Sani",
+              "ar": "المعلم الثاني"
+            },
+            "pdf": "pdfs/muallim-sani.pdf",
+            "sourceUrl": null
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "medina",
     "title": {
       "ru": "Мединский курс",
@@ -517,7 +554,7 @@
   {
     "id": "arabic-between-your-hands",
     "title": {
-      "ru": "Арабский перед тобой",
+      "ru": "Аль-Арабия байна ядайк",
       "en": "Arabic Between Your Hands",
       "ar": "العربية بين يديك"
     },
@@ -1599,9 +1636,9 @@
   {
     "id": "tuhfa-azhariyya",
     "title": {
-      "ru": "Сильсиляту ат-Тухфатиль Азхария",
-      "en": "Silsilat At-Tuhfah Al-Azhariyyah",
-      "ar": "سلسلة التحفة الأزهرية"
+      "ru": "Тухфатуль Азхария",
+      "en": "At-Tuhfah Al-Azhariyyah",
+      "ar": "التحفة الأزهرية"
     },
     "levels": [
       {

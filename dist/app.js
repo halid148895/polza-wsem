@@ -51,6 +51,9 @@ function renderSectionCover(program, level) {
 }
 
 function programCoverImage(program) {
+  if (program.id === 'muallim-sani') {
+    return `<img class="program-cover" src="images/muallim-sani.jpg" width="387" height="548" alt="${esc(program.title[lang])}">`;
+  }
   if (program.id === 'al-mumtaz') {
     return `<img class="program-cover" src="images/al-mumtaz-cover.jpg" width="1000" height="360" alt="${esc(program.title[lang])}">`;
   }
@@ -215,17 +218,22 @@ function renderHome() {
 
 function renderCourses() {
   const cards = programs.filter(isArabicCourse).map((program, index) =>
-    renderCatalogueCard(program.id, `#/program/${program.id}`, program.title[lang], index));
+    renderCatalogueCard(program.id, `#/program/${program.id}`, program.title[lang], index, program.description?.[lang]));
   return `${crumb()}<h1 data-anchor="heading">${coursesTitle()}</h1><div class="levels catalogue-grid">${cards.join('')}</div>`;
+}
+
+function renderBookDetail(book) {
+  return `<div class="detail">${lang!=='ar'?`<h2 lang="ar" dir="rtl">${esc(book.title.ar)}</h2>`:''}${book.note?`<p class="note">${esc(book.note[lang])}</p>`:''}${book.pdf||book.sourceUrl?`<div class="actions"><a class="action" id="open-book" href="${esc(book.pdf||book.sourceUrl)}" target="_blank" rel="noopener">${t('open')}</a>${book.pdf?`<a class="action secondary" id="download-book" href="${esc(book.pdf)}" download="${esc(book.pdf.split('/').pop())}">${t('download')}</a>`:''}${book.pdf&&book.sourceUrl?`<a class="action secondary" href="${esc(book.sourceUrl)}" target="_blank" rel="noopener">${{ru:'Открыть онлайн-версию',en:'Open online edition',ar:'فتح النسخة الإلكترونية'}[lang]}</a>`:''}</div>${book.pdf ? renderPdfLoadingNote() : ''}<p class="meta">${meta(book)} · ${t('original')}</p>`:`<p class="empty">${book.kind==='dictionary'?t('dictPending'):book.kind==='quran'?t('quranPending'):t('pending')}</p>`}</div>`;
 }
 
 function render(){shell();const route=location.hash.replace(/^#\/?/,'').split('/');const program=programs.find(p=>p.id===(route[0]==='program'?route[1]:'medina'));const parts=route[2]==='level'?route.slice(2):route;const level=parts[0]==='level'?program?.levels.find(l=>l.id===Number(parts[1])):null;const book=level&&parts[2]==='book'?level.books.find(b=>b.id===parts[3]):null;let out='';if(parts[0]==='') out=renderHome();
 else if(parts[0]==='courses' && parts.length===1) out=renderCourses();
 else if(parts[0]==='program'){
- out=program?`${crumb(null,null,program)}<h1 data-anchor="heading">${esc(program.title[lang])}</h1>${renderProgramCover(program)}${program.levels.length?renderLevels(program):`<p class="empty">${emptyMaterials()}</p>`}`:`${crumb()}<h1>${t('notFound')}</h1>`;
+ const directBook = program?.directBook && program.levels[0]?.books[0];
+ out=program?`${crumb(null,null,program)}<h1 data-anchor="heading">${esc(program.title[lang])}</h1>${renderProgramCover(program)}${directBook ? renderBookDetail(directBook) : program.levels.length?renderLevels(program):`<p class="empty">${emptyMaterials()}</p>`}`:`${crumb()}<h1>${t('notFound')}</h1>`;
 }
 else if(!level||(parts[2]&&!book)){out=`${crumb()}<h1>${t('notFound')}</h1><a href="#/">${t('back')}</a>`}
-else if(book){out=`${crumb(level,book,program)}<p class="eyebrow">${levelTitle(level)}</p><h1 data-anchor="${book.id}">${esc(book.title[lang])}</h1><div class="detail">${lang!=='ar'?`<h2 lang="ar" dir="rtl">${esc(book.title.ar)}</h2>`:''}${book.note?`<p class="note">${esc(book.note[lang])}</p>`:''}${book.pdf||book.sourceUrl?`<div class="actions"><a class="action" id="open-book" href="${esc(book.pdf||book.sourceUrl)}" target="_blank" rel="noopener">${t('open')}</a>${book.pdf?`<a class="action secondary" id="download-book" href="${esc(book.pdf)}" download="${esc(book.pdf.split('/').pop())}">${t('download')}</a>`:''}${book.pdf&&book.sourceUrl?`<a class="action secondary" href="${esc(book.sourceUrl)}" target="_blank" rel="noopener">${{ru:'Открыть онлайн-версию',en:'Open online edition',ar:'فتح النسخة الإلكترونية'}[lang]}</a>`:''}</div>${book.pdf ? renderPdfLoadingNote() : ''}<p class="meta">${meta(book)} · ${t('original')}</p>`:`<p class="empty">${book.kind==='dictionary'?t('dictPending'):book.kind==='quran'?t('quranPending'):t('pending')}</p>`}</div>`}
+else if(book){out=`${crumb(level,book,program)}<p class="eyebrow">${levelTitle(level)}</p><h1 data-anchor="${book.id}">${esc(book.title[lang])}</h1>${renderBookDetail(book)}`}
 else {out=`${crumb(level,null,program)}<p class="eyebrow">${t('eyebrow')}</p><h1 data-anchor="heading">${levelTitle(level)}</h1>${renderSectionCover(program, level)}<label class="search-label" for="search">${t('search')}</label><input class="search" type="search" id="search" value="${esc(query)}" placeholder="${esc(t('placeholder'))}"><div id="book-list">${list(level,program)}</div>`}
 $('main').innerHTML=out;prepareProgramCover();animateCourseBooks(location.hash);const search=$('search');if(search)search.addEventListener('input',()=>{query=search.value;$('book-list').innerHTML=list(level,program)});}
 function toggle(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open));if(!open)$('settings-toggle').focus({preventScroll:true})}
